@@ -11,8 +11,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Unpack Project ZIP
-        run: unzip -o HyperDrop_Full_Project-v2.zip
+      - name: Unpack and Patch Project
+        run: |
+          unzip -o HyperDrop_Full_Project-v2.zip
+          sed -i "/appcompat/d" app/build.gradle
+          sed -i "s/Theme.AppCompat.NoActionBar/@android:style\/Theme.DeviceDefault.NoActionBar/g" app/src/main/AndroidManifest.xml
+          sed -i "s/androidx.appcompat.app.AppCompatActivity/android.app.Activity/g" app/src/main/java/com/hyperdrop/app/MainActivity.java
+          sed -i "s/extends AppCompatActivity/extends Activity/g" app/src/main/java/com/hyperdrop/app/MainActivity.java
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
